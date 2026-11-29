@@ -8,3 +8,6 @@ runs/
 *.safetensors
 .env
 .DS_Store
+
+data/raw
+data/processed/
