@@ -35,7 +35,10 @@ def main():
     df['label'] = df['label'].replace(MERGE)
 
     # remove the XXXX redaction markers and extra whitespace
-    df['text'] = df['text'].str.replace(r'\bX{2,}\b', ' ', regex=True).str.split().str.join(' ')
+    df['text'] = (df['text']
+              .str.replace(r'\{\$[\d,\.]+\}', ' AMOUNT ', regex=True)
+              .str.replace(r'X{2,}', ' ', regex=True)
+              .str.split().str.join(' '))
     df = df[df['text'].str.len() > 30]
     df = df.drop_duplicates(subset='text')
 
