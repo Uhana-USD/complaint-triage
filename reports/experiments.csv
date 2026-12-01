@@ -1,3 +1,5 @@
 run,model,max_length,lr,epochs,C,val_macro_f1,test_macro_f1,test_accuracy,train_minutes
 baseline_tfidf_logreg,tfidf+logreg,,,,4.0,0.8357,0.8419,0.8418,0.8
 distilbert_main,distilbert-base-uncased,256.0,3e-05,3.0,,0.8421,0.8474,0.8473,14.3
+distilbert_len384,distilbert-base-uncased,384.0,3e-05,3.0,,0.8475,0.8458,0.8458,21.7
+distilbert_lr2e5_ep4,distilbert-base-uncased,384.0,2e-05,4.0,,0.8412,0.8437,0.8436,29.1

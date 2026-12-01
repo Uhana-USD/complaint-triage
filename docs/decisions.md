@@ -45,3 +45,9 @@
 - **Choice:** Evaluated `distilbert_main` against the TF-IDF baseline on the 4,500-complaint test set, generating normalized confusion matrices (`reports/figures/confusion_matrices.png`), per-class F1 deltas (`reports/per_class_comparison.csv`), and top misclassifications (`reports/top_errors.csv`).
 - **Result:** DistilBERT improved F1 across 5 of 6 classes, led by `Bank account` (`+0.0127`, `0.7930 -> 0.8057`), while `Credit reporting` dipped slightly (`-0.0030`).
 - **Error Patterns:** Total test errors dropped to 687 (out of 4,500). Confusions cluster heavily into two domain-overlapping pairs: `Bank account` vs. `Money transfer` (173 errors, e.g., ACH/Zelle disputes) and `Credit reporting` vs. `Debt collection` (131 errors, e.g., disputed collection tradelines).
+
+## Step 7: Hyperparameter Tuning & Final Model Selection
+
+- **Experiments Logged:** Evaluated 4 configurations in `reports/experiments.csv`: TF-IDF + Logistic Regression baseline (`val_macro_f1 = 0.8357`), DistilBERT at `max_length=256, lr=3e-5, epochs=3` (`0.8421`), DistilBERT at `max_length=384, lr=3e-5, epochs=3` (`0.8475`), and DistilBERT at `max_length=384, lr=2e-5, epochs=4` (`0.8412`).
+- **Choice:** Selected `distilbert_len384` (`max_length=384`, `lr=3e-5`, `epochs=3`) as the final production model based strictly on highest validation macro-F1 (`0.8475`, `+0.0054` over `max_length=256`) and pushed it to Hugging Face Hub.
+- **Result:** Extending context from `256` to `384` tokens reduced narrative truncation from `33.6%` to `19.4%` and yielded the strongest validation performance without overfitting (whereas 4 epochs at `2e-5` began overfitting validation loss).
