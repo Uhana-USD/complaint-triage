@@ -33,3 +33,9 @@
 - **Choice:** Trained a 1–2 n-gram TF-IDF vectorizer (`max_features=50000`, `sublinear_tf=True`) with Logistic Regression, tuning regularization `C` over `[1.0, 4.0, 10.0]` on the validation set.
 - **Result:** `C=4.0` achieved the highest validation macro-F1 (`0.8357`) and a test macro-F1 of `0.8419` (`0.8418` accuracy) in 0.8 minutes.
 - **Observation:** `Mortgage` performed strongest (`0.94` F1), whereas `Bank account` (`0.79` F1) and `Credit or prepaid card` (`0.81` F1) had the lowest F1 scores, likely due to overlapping terminology around fees, balances, and account disputes.
+
+## Step 5: Fine-Tuned DistilBERT (`distilbert_main`)
+
+- **Token Truncation Analysis:** On a 3,000-complaint training sample (median length `175.5` tokens, mean `262.8`, max `3,999`), `33.6%` exceeded `256` tokens and `19.4%` exceeded `384` tokens.
+- **Choice:** Fine-tuned `distilbert-base-uncased` on a T4 GPU (`max_length=256`, `lr=3e-5`, `epochs=3`, `batch_size=16`, `warmup_steps=0.06`) and pushed the checkpoint to Hugging Face Hub.
+- **Result:** Trained in `14.3` minutes, improving validation macro-F1 to `0.8421` (`+0.0064` over TF-IDF baseline) and test macro-F1 to `0.8474` (`0.8473` accuracy).

@@ -54,7 +54,7 @@ def compute_metrics(p):
 args = TrainingArguments(
     output_dir=f'runs/{cli.run_name}', num_train_epochs=cli.epochs,
     learning_rate=cli.lr, per_device_train_batch_size=cli.batch_size,
-    per_device_eval_batch_size=64, weight_decay=0.01, warmup_ratio=0.06,
+    per_device_eval_batch_size=64, weight_decay=0.01, warmup_steps=0.06,
     eval_strategy='epoch', save_strategy='epoch', save_total_limit=1,
     load_best_model_at_end=True, metric_for_best_model='macro_f1',
     fp16=torch.cuda.is_available(), seed=42, report_to='none')
