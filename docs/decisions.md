@@ -27,3 +27,9 @@
   balanced test set will not match real-world performance.
 - One export window only (May 2021 to October 2022); wording and product
   labels change over time.
+
+## Step 4: TF-IDF + Logistic Regression Baseline
+
+- **Choice:** Trained a 1–2 n-gram TF-IDF vectorizer (`max_features=50000`, `sublinear_tf=True`) with Logistic Regression, tuning regularization `C` over `[1.0, 4.0, 10.0]` on the validation set.
+- **Result:** `C=4.0` achieved the highest validation macro-F1 (`0.8357`) and a test macro-F1 of `0.8419` (`0.8418` accuracy) in 0.8 minutes.
+- **Observation:** `Mortgage` performed strongest (`0.94` F1), whereas `Bank account` (`0.79` F1) and `Credit or prepaid card` (`0.81` F1) had the lowest F1 scores, likely due to overlapping terminology around fees, balances, and account disputes.

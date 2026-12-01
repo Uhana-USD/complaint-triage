@@ -1,0 +1,3 @@
+run,model,max_length,lr,epochs,C,val_macro_f1,test_macro_f1,test_accuracy,train_minutes
+baseline_tfidf_logreg,tfidf+logreg,,,,4.0,0.8357,0.8419,0.8418,0.8
+baseline_tfidf_logreg,tfidf+logreg,,,,4.0,0.8357,0.8419,0.8418,1.9
