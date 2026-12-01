@@ -39,3 +39,9 @@
 - **Token Truncation Analysis:** On a 3,000-complaint training sample (median length `175.5` tokens, mean `262.8`, max `3,999`), `33.6%` exceeded `256` tokens and `19.4%` exceeded `384` tokens.
 - **Choice:** Fine-tuned `distilbert-base-uncased` on a T4 GPU (`max_length=256`, `lr=3e-5`, `epochs=3`, `batch_size=16`, `warmup_steps=0.06`) and pushed the checkpoint to Hugging Face Hub.
 - **Result:** Trained in `14.3` minutes, improving validation macro-F1 to `0.8421` (`+0.0064` over TF-IDF baseline) and test macro-F1 to `0.8474` (`0.8473` accuracy).
+
+## Step 6: Evaluation and Error Analysis
+
+- **Choice:** Evaluated `distilbert_main` against the TF-IDF baseline on the 4,500-complaint test set, generating normalized confusion matrices (`reports/figures/confusion_matrices.png`), per-class F1 deltas (`reports/per_class_comparison.csv`), and top misclassifications (`reports/top_errors.csv`).
+- **Result:** DistilBERT improved F1 across 5 of 6 classes, led by `Bank account` (`+0.0127`, `0.7930 -> 0.8057`), while `Credit reporting` dipped slightly (`-0.0030`).
+- **Error Patterns:** Total test errors dropped to 687 (out of 4,500). Confusions cluster heavily into two domain-overlapping pairs: `Bank account` vs. `Money transfer` (173 errors, e.g., ACH/Zelle disputes) and `Credit reporting` vs. `Debt collection` (131 errors, e.g., disputed collection tradelines).

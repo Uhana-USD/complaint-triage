@@ -1,0 +1,31 @@
+true_label,predicted_label,count
+Bank account,Money transfer,87
+Money transfer,Bank account,86
+Credit reporting,Debt collection,70
+Debt collection,Credit reporting,61
+Credit or prepaid card,Bank account,60
+Credit reporting,Credit or prepaid card,37
+Credit or prepaid card,Credit reporting,34
+Bank account,Credit or prepaid card,33
+Debt collection,Credit or prepaid card,29
+Credit or prepaid card,Debt collection,27
+Mortgage,Credit reporting,20
+Credit or prepaid card,Money transfer,20
+Money transfer,Credit or prepaid card,18
+Debt collection,Mortgage,13
+Money transfer,Debt collection,12
+Mortgage,Debt collection,10
+Debt collection,Bank account,9
+Credit reporting,Mortgage,9
+Credit or prepaid card,Mortgage,8
+Bank account,Debt collection,6
+Mortgage,Bank account,6
+Credit reporting,Bank account,5
+Mortgage,Credit or prepaid card,5
+Debt collection,Money transfer,5
+Bank account,Mortgage,5
+Money transfer,Mortgage,4
+Money transfer,Credit reporting,3
+Mortgage,Money transfer,3
+Credit reporting,Money transfer,1
+Bank account,Credit reporting,1

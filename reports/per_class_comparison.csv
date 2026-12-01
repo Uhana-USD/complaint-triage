@@ -1,0 +1,7 @@
+class,baseline_f1,distilbert_precision,distilbert_recall,distilbert_f1,f1_delta,support
+Bank account,0.793,0.7883,0.824,0.8057,0.0127,750
+Credit or prepaid card,0.8106,0.8313,0.8013,0.816,0.0054,750
+Credit reporting,0.842,0.8407,0.8373,0.839,-0.003,750
+Debt collection,0.8321,0.8351,0.844,0.8395,0.0074,750
+Money transfer,0.8322,0.8439,0.836,0.8399,0.0077,750
+Mortgage,0.9414,0.9477,0.9413,0.9445,0.0031,750
