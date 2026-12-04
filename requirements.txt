@@ -1,4 +1,11 @@
-
 streamlit
-lime
+torch
 torchvision
+transformers
+huggingface-hub
+lime
+scikit-learn
+pandas
+numpy
+matplotlib
+joblib
