@@ -4,6 +4,7 @@ An end-to-end NLP classification and explainability pipeline that routes CFPB co
 
 - **Live Demo:** [Streamlit Web App](https://complaint-triage-68d4wxv9n4hdu673uvcvdg.streamlit.app/)
 - **Model Weights:** [Hugging Face Hub (`Uhana/complaint-distilbert`)](https://huggingface.co/Uhana/complaint-distilbert)
+- **Final Report:** [APA 7th Edition Report (`docs/final_report.md`)](docs/final_report.md) 
 
 ---
 
