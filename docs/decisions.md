@@ -51,3 +51,8 @@
 - **Experiments Logged:** Evaluated 4 configurations in `reports/experiments.csv`: TF-IDF + Logistic Regression baseline (`val_macro_f1 = 0.8357`), DistilBERT at `max_length=256, lr=3e-5, epochs=3` (`0.8421`), DistilBERT at `max_length=384, lr=3e-5, epochs=3` (`0.8475`), and DistilBERT at `max_length=384, lr=2e-5, epochs=4` (`0.8412`).
 - **Choice:** Selected `distilbert_len384` (`max_length=384`, `lr=3e-5`, `epochs=3`) as the final production model based strictly on highest validation macro-F1 (`0.8475`, `+0.0054` over `max_length=256`) and pushed it to Hugging Face Hub.
 - **Result:** Extending context from `256` to `384` tokens reduced narrative truncation from `33.6%` to `19.4%` and yielded the strongest validation performance without overfitting (whereas 4 epochs at `2e-5` began overfitting validation loss).
+
+## Step 8: Explainability with LIME
+
+- **Choice:** Built `ComplaintExplainer` in `src/explain.py` using `LimeTextExplainer` (`num_samples=150`, `max_length=384`) over the fine-tuned Hugging Face DistilBERT checkpoint, generating 6 high-confidence correct attribution plots (one per product category) and 2 high-confidence misclassification plots in `reports/figures/`.
+- **Result:** Domain-specific keywords (e.g., `mortgage`, `escrow`, `zelle`, `equifax`, `collector`, `overdraft`) drive strong positive attribution weights, while overlapping cross-product terms explain why multi-product disputes (such as a debit card or Zelle transfer linked to a checking account) trigger high-confidence errors.
